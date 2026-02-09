@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Somalia Voting System</title>
+
+<style>
+body{
+background:hwb(0 100% 0%);
+text-align:center;
+font-family:arial;
+padding-top:30px;
+}
+
+.box{
+background:lab(95.32% -0.63 -1.32);
+width:320px;
+margin:auto;
+padding:20px;
+border-radius:8px;
+box-shadow:0 0 10px #aaa;
+}
+
+input,select,button{
+width:100%;
+padding:8px;
+margin:5px 0;
+box-sizing:border-box;
+}
+
+button{
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:darkgreen;
+}
+
+#msg{
+font-weight:bold;
+margin-top:10px;
+}
+
+img{
+border-radius:8px;
+margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Welcome To Somalia Voting System </h1>
+<div>
+<div><img src="somalia.jpeg" alt="somalia"><p style="color:white;">somalia</p></div>
+</div>
+<p>Habkan wuxu ka cawinaya muwadininta somaliyed iney ucodeyean hab online ah </p>
+
+
+
+<div class="box">
+
+<h2>Halkan ka Codey</h2>
+
+<input id="name" placeholder="Fadlan gali Magacaga">
+
+<select id="nation">
+<option value="">Select Country</option>
+<option>Somali</option>
+<option>Kenya</option>
+<option>Ethiopia</option>
+<option>Sudan</option>
+<option>Djibouti</option>
+</select>
+
+<input id="age" type="number" placeholder="Fadlan gali Da'dada">
+
+<button onclick="check()">Submit</button>
+
+<p id="msg"></p>
+
+</div>
+
+<hr>
+
+
+
+<script>
+
+let countries=["somali","kenya","ethiopia","sudan","djibouti"];
+
+function check(){
+
+let n=document.getElementById("name").value;
+let na=document.getElementById("nation").value.toLowerCase();
+let a=document.getElementById("age").value;
+let m=document.getElementById("msg");
+
+let letters=/^[A-Za-z]+$/;
+
+if(n==""||na==""||a==""){
+m.style.color="red";
+m.innerHTML="Please buuxi dhaman fieldska";
+return;
+}
+
+if(!n.match(letters)){
+m.style.color="red";
+m.innerHTML="Name must be leters";
+return;
+}
+
+if(!countries.includes(na)){
+m.style.color="red";
+m.innerHTML="Invalid country";
+return;
+}
+
+if(na!="somali"){
+m.style.color="red";
+m.innerHTML="Only Somali citizens can vote";
+return;
+}
+
+if(a<18){
+m.style.color="red";
+m.innerHTML="You are under age";
+return;
+}
+
+m.style.color="green";
+m.innerHTML="Hambalyo muwadin "+n+", Codakaga ku ciil bax ";
+}
+
+</script>
+
+</body>
+</html>
